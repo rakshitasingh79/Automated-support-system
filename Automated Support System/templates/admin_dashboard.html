@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Admin Control Center</h2>
+    <a href="/export_csv" class="btn btn-success">📊 Download Excel Report</a>
+</div>
+
+<table class="table bg-white shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th><th>User</th><th>Title</th><th>Tech Assigned</th><th>Status</th><th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in tickets %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.user }}</td>
+            <td>{{ t.title }}</td>
+            <td>{{ t.assigned_to }}</td>
+            <td>
+                <span class="badge {% if t.status == 'Open' %}bg-warning text-dark{% else %}bg-secondary{% endif %}">
+                    {{ t.status }}
+                </span>
+            </td>
+            <td>
+                <a href="/ticket/{{ t.id }}" class="btn btn-sm btn-primary">Open</a>
+                
+                {% if t.status == 'Open' %}
+                <a href="/close_ticket/{{ t.id }}" class="btn btn-sm btn-danger">Close</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

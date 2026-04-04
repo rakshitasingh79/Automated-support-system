@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm border-0">
+                <h3 class="text-center mb-4">AI Helpdesk Submission</h3>
+                <form action="/create_ticket" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Issue Title</label>
+                        <input type="text" name="title" class="form-control" placeholder="Brief summary of the issue" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Detailed Description</label>
+                        <textarea name="description" class="form-control" rows="5" placeholder="Describe the problem (AI will triage this)" required></textarea>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Submit to AI Helpdesk</button>
+                        <a href="/dashboard" class="btn btn-outline-secondary">Back to Dashboard</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

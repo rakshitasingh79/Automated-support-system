@@ -1,0 +1,6 @@
+id,title,description,priority,status,user,assigned_to
+1,network issue,network is not working,High,Closed,rakshita,network_expert
+2,login issue,unable to login ,Low,Open,rakshita,admin
+3,database issue,database error,Low,Open,rakshita,admin
+4,wifi connecting problem,server down,High,Closed,rakshita,network_expert
+5,database issue,database error,High,Open,rakshita,db_team

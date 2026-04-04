@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4 shadow border-0">
+    <h3>Ticket #{{ ticket.id }}: {{ ticket.title }}</h3>
+    <p class="text-muted">{{ ticket.description }}</p>
+    <hr>
+    <p><strong>Assigned To:</strong> {{ ticket.assigned_to }} | <strong>Status:</strong> {{ ticket.status }}</p>
+    
+    <h5>Conversation</h5>
+    <div class="mb-3">
+        {% for c in comments %}
+            <div class="border-start border-4 border-primary p-2 mb-2 bg-light">
+                <strong>{{ c.user }}:</strong> {{ c.comment }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <form action="/add_comment/{{ ticket.id }}" method="POST">
+        <textarea name="comment" class="form-control mb-2" required placeholder="Type your reply..."></textarea>
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-primary">Post Reply</button>
+            
+            {% if ticket.status == 'Open' %}
+                {% if session.user == 'admin' or session.user == ticket.assigned_to %}
+                    <a href="/close_ticket/{{ ticket.id }}" class="btn btn-danger">Resolve & Close Ticket</a>
+                {% endif %}
+            {% endif %}
+        </div>
+    </form>
+</div>
+{% endblock %}
